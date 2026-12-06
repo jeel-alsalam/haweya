@@ -190,7 +190,7 @@ canvas#fx{position:fixed;inset:0;z-index:7;pointer-events:none}
   <h2>منصة الهوية والمواطنة</h2>
   <div class="line"></div>
   <div class="thanks">شكرًا للفاضلة الأستاذة <b>موزة بنت سعيد العيسائية</b> على رعاية التدشين</div>
-  <button class="go" id="go">الدخول إلى المنصة ←<small>تُفتح تلقائيًا بعد انتهاء الكلمة</small></button>
+  <button class="go" id="go">الدخول إلى المنصة ←<small>تُفتح تلقائيًا بعد لحظات</small></button>
 </div>
 
 <div class="tools">
@@ -205,6 +205,15 @@ const VOICE_TEXT="بحمد الله وتوفيقه، تمّ تدشين منصة 
 
 const $=id=>document.getElementById(id);
 let stage="ribbon";
+
+
+/* ================= الموسيقى من بداية التدشين ================= */
+const music=new Audio("music.mp3");music.loop=true;music.volume=.85;let musicOn=false;
+function startMusic(){if(musicOn)return;musicOn=true;music.play().catch(()=>{musicOn=false})}
+function fadeMusic(to,ms){const from=music.volume,t0=performance.now();
+  (function f(){const k=Math.min((performance.now()-t0)/ms,1);music.volume=Math.max(0,Math.min(1,from+(to-from)*k));if(k<1)requestAnimationFrame(f)})()}
+addEventListener("pointerdown",startMusic,{capture:true});
+addEventListener("keydown",startMusic,{capture:true});
 
 /* ================= رسم ضلفة الباب العُماني ================= */
 function leafSVG(mirror){
@@ -405,24 +414,26 @@ function openDoor(){
   $("light").classList.add("on");$("rays").classList.add("on");
   $("doorway").classList.add("open");rumble();
   $("scene").classList.add("push");
-  setTimeout(()=>{chime();playVoice();const r=$("doorway").getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height*.5,160,["#fff3c4","#ffffff","#d6ab4c"]);petalUntil=performance.now()+26000},1600);
+  setTimeout(()=>{chime();playVoice();const r=$("doorway").getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height*.5,160,["#fff3c4","#ffffff","#d6ab4c"]);petalUntil=performance.now()+45000},1600);
   setTimeout(()=>$("reveal").classList.add("show"),4600);
 }
 
 /* ================= التعليق الصوتي ================= */
-let navT=null;
-function goPlatform(){location.href=PLATFORM_URL}
+let navT=null;const HOLD_AFTER_VOICE=10000; // مدة بقاء العبارة بعد انتهاء الكلمة
+function goPlatform(){fadeMusic(0,1800);setTimeout(()=>location.href=PLATFORM_URL,1900)}
 function scheduleGo(ms){clearTimeout(navT);navT=setTimeout(goPlatform,ms)}
+function voiceEnded(){fadeMusic(.85,1500);scheduleGo(HOLD_AFTER_VOICE)}
 function playVoice(){
+  fadeMusic(.15,1200);
   const a=new Audio("voice.mp3");let ok=false;
-  a.onended=()=>scheduleGo(2500);
+  a.onended=voiceEnded;
   a.onerror=()=>{if(!ok)tts()};
-  a.play().then(()=>{ok=true;scheduleGo(45000)}).catch(()=>{if(!ok)tts()});
+  a.play().then(()=>{ok=true;scheduleGo(60000)}).catch(()=>{if(!ok)tts()});
 }
 function tts(){
   try{const ss=speechSynthesis,go=()=>{const u=new SpeechSynthesisUtterance(VOICE_TEXT);u.lang="ar-SA";u.rate=.9;
-      const v=ss.getVoices().filter(v=>/^ar/i.test(v.lang));if(v.length)u.voice=v[0];u.onend=()=>scheduleGo(2500);ss.cancel();ss.speak(u)};
-    if(ss.getVoices().length)go();else setTimeout(go,500);scheduleGo(40000)}catch(e){scheduleGo(12000)}
+      const v=ss.getVoices().filter(v=>/^ar/i.test(v.lang));if(v.length)u.voice=v[0];u.onend=voiceEnded;ss.cancel();ss.speak(u)};
+    if(ss.getVoices().length)go();else setTimeout(go,500);scheduleGo(55000)}catch(e){voiceEnded()}
 }
 $("go").onclick=goPlatform;
 
