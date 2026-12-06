@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>تدشين منصة الهوية والمواطنة</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand1:#f1e2c2;--sand2:#e3caa0;--sand3:#c9a877;
+  --wood:#4a2a12;--wood2:#6b3d1c;--brass:#d6ab4c;--brass2:#f3d98e;
+  --red:#c8102e;--green:#00843d;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#1a1030}
+body{font-family:'Tajawal',sans-serif;user-select:none;touch-action:none;color:#3a2410}
+
+/* ===== المشهد ===== */
+#scene{position:fixed;inset:0;transform-origin:50% 62%;transition:transform 9s cubic-bezier(.3,0,.2,1)}
+#scene.push{transform:scale(1.12)}
+.sky{position:absolute;inset:0 0 auto 0;height:34vh;
+  background:linear-gradient(180deg,#1b1440 0%,#3b2a6b 35%,#b85a5a 78%,#f0a868 100%)}
+.sky::before{content:"";position:absolute;inset:0;opacity:.8;
+  background-image:radial-gradient(1.4px 1.4px at 12% 20%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 35%,#fff 50%,transparent),radial-gradient(1.6px 1.6px at 48% 12%,#fff 50%,transparent),radial-gradient(1px 1px at 66% 28%,#fff 50%,transparent),radial-gradient(1.3px 1.3px at 84% 16%,#fff 50%,transparent),radial-gradient(1px 1px at 92% 38%,#fff 50%,transparent),radial-gradient(1px 1px at 6% 40%,#fff 50%,transparent);
+  animation:tw 3s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:.35}}
+.moon{position:absolute;top:4vh;left:9vw;width:5vh;height:5vh;border-radius:50%;box-shadow:-1.1vh .5vh 0 0 #fff3c9;transform:rotate(-20deg);filter:drop-shadow(0 0 8px #fff3c9aa)}
+.wall{position:absolute;left:0;right:0;bottom:0;top:15vh;
+  background:
+   radial-gradient(ellipse at 50% 70%,#fff4dc 0%,transparent 55%),
+   repeating-linear-gradient(0deg,transparent 0 46px,#b8956240 46px 48px),
+   linear-gradient(180deg,var(--sand1),var(--sand2) 60%,var(--sand3))}
+.wall::after{content:"";position:absolute;inset:0;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .42 0 0 0 0 .25 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.crenel{position:absolute;left:0;right:0;top:calc(15vh - 5.4vh);height:5.6vh;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='60' viewBox='0 0 80 60' preserveAspectRatio='none'%3E%3Cpath d='M0 60 V22 H6 L20 2 L34 22 H40 V60Z' fill='%23f1e2c2'/%3E%3C/svg%3E") repeat-x;background-size:auto 100%}
+
+/* ===== الترويسة ===== */
+header{position:absolute;top:16.5vh;left:0;right:0;text-align:center;z-index:3}
+.ministry{display:inline-block;font-weight:700;color:#6b4318;font-size:clamp(11px,min(1.5vw,2.4vh),20px);letter-spacing:.3px;white-space:nowrap}
+.plaque{display:inline-block;margin-top:1vh;padding:.35em 1.6em .45em;position:relative;
+  background:linear-gradient(180deg,#5a3216,#3c200b);border-radius:12px;
+  box-shadow:0 0 0 3px var(--brass),0 0 0 6px #3c200b,0 10px 24px #3c200b66,inset 0 2px 0 #8a5a30}
+.plaque::before,.plaque::after{content:"✦";position:absolute;top:50%;transform:translateY(-50%);color:var(--brass);font-size:.7em}
+.plaque::before{right:.55em}.plaque::after{left:.55em}
+.plaque h1{font-family:'Amiri','Times New Roman',serif;font-weight:700;white-space:nowrap;line-height:1.2;
+  font-size:clamp(26px,min(4.4vw,7.6vh),88px);
+  background:linear-gradient(180deg,#fff3c4,#e8c063 45%,#b88a2a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.guest{margin-top:1.2vh;font-family:'Amiri','Times New Roman',serif;color:#4a2a12;line-height:1.35;
+  font-size:clamp(14px,min(1.9vw,3.1vh),34px)}
+.guest b{color:var(--red)}
+.guest small{display:block;font-family:'Tajawal';font-weight:700;color:#7a5424;font-size:.72em}
+
+/* ===== الباب ===== */
+.doorArea{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;z-index:2}
+.frame{position:relative;height:100%;aspect-ratio:.7;padding:2.2% 3.2% 0;
+  background:linear-gradient(180deg,#fbf0d8,#e6d0a6);
+  border-radius:50% 50% 0 0/17% 17% 0 0;
+  box-shadow:inset 0 0 0 .6vh #c9a877,inset 0 0 0 1.1vh #fbf0d8,inset 0 0 0 1.4vh #b08a55,0 0 60px #fff4d566}
+.frame::before{content:"";position:absolute;inset:-1.6vh -1.6vh 0;border-radius:inherit;z-index:-1;
+  background:repeating-linear-gradient(90deg,#e7d3ab 0 10px,#dcc495 10px 20px);box-shadow:0 0 0 2px #c9a87788}
+.doorway{position:relative;width:100%;height:100%;border-radius:50% 50% 0 0/15% 15% 0 0;overflow:hidden;perspective:1600px;
+  background:#120a04;box-shadow:inset 0 0 30px #000}
+.light{position:absolute;inset:0;opacity:0;transition:opacity 2.4s;
+  background:radial-gradient(ellipse at 50% 55%,#ffffff 0%,#fff1c7 25%,#f4c86a 55%,#a5642a 100%)}
+.light.on{opacity:1}
+.rays{position:absolute;left:50%;top:55%;width:260%;aspect-ratio:1;transform:translate(-50%,-50%);opacity:0;transition:opacity 2s;
+  background:repeating-conic-gradient(from 0deg,#ffffff55 0 6deg,transparent 6deg 18deg);animation:spin 40s linear infinite;
+  -webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+.rays.on{opacity:1}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+.leaf{position:absolute;top:0;bottom:0;width:50%;transition:transform 4.2s cubic-bezier(.55,0,.25,1),filter 4.2s;z-index:2}
+.leaf svg{width:100%;height:100%;display:block}
+.leaf.l{right:50%;transform-origin:0% 50%}  /* RTL: الضلفة اليسرى */
+.leaf.r{left:50%;transform-origin:100% 50%}
+.leaf.l{left:0;right:auto}
+.leaf.r{right:0;left:auto}
+.open .leaf.l{transform:rotateY(-108deg);filter:brightness(.55)}
+.open .leaf.r{transform:rotateY(108deg);filter:brightness(.55)}
+.seam{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);background:linear-gradient(#2a1506,#120a04);z-index:3;transition:opacity 1s}
+.open .seam{opacity:0}
+
+/* بصمة الهوية */
+.finger{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%) scale(.6);opacity:0;z-index:5;
+  transition:opacity .8s,transform .8s cubic-bezier(.2,1.4,.4,1);pointer-events:none;border-radius:50%;
+  background:radial-gradient(circle,#0b2a1f 0%,#06160f 70%);box-shadow:0 0 0 4px var(--brass),0 0 0 8px #3c200b,0 0 40px #3cf2a6aa}
+.finger.show{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:auto;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 4px var(--brass),0 0 0 8px #3c200b,0 0 70px #3cf2a6}}
+.finger svg{position:absolute;inset:0;width:100%;height:100%}
+.finger .print path{stroke:#3cf2a6;stroke-width:2.2;fill:none;stroke-linecap:round;opacity:.9}
+.finger .ring{stroke:#3cf2a6;stroke-width:4;fill:none;stroke-linecap:round;transform:rotate(-90deg);transform-origin:50% 50%}
+.finger .scan{position:absolute;left:12%;right:12%;height:3px;top:20%;background:#b6ffe0;box-shadow:0 0 14px #3cf2a6,0 0 30px #3cf2a6;opacity:0;border-radius:3px}
+.finger.holding .scan{opacity:1;animation:scan .8s ease-in-out infinite alternate}
+@keyframes scan{to{top:78%}}
+.finger.ok{background:radial-gradient(circle,#0f3d2a,#06160f);animation:none;box-shadow:0 0 0 4px var(--brass),0 0 0 8px #3c200b,0 0 90px #3cf2a6}
+.finger.ok .print path{stroke:#fff}
+.finger.gone{opacity:0!important;transform:translate(-50%,-50%) scale(1.6)!important;transition:opacity .7s,transform .7s}
+
+/* التلميح */
+.hint{position:absolute;left:50%;bottom:2.6vh;transform:translateX(-50%);z-index:6;white-space:nowrap;
+  font-weight:700;font-size:clamp(14px,min(1.9vw,3.2vh),30px);color:#fff;padding:.45em 1.3em;border-radius:40px;
+  background:linear-gradient(180deg,#4a2a12ee,#2e1707ee);box-shadow:0 0 0 2px var(--brass),0 8px 20px #0005;
+  transition:opacity .5s}
+.hint .ic{display:inline-block;margin-left:.4em;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+
+/* الشريط */
+canvas#rib{position:fixed;inset:0;z-index:4;touch-action:none}
+canvas#fx{position:fixed;inset:0;z-index:7;pointer-events:none}
+
+/* الإعلان النهائي */
+.reveal{position:fixed;inset:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  opacity:0;pointer-events:none;transition:opacity 1.6s;background:radial-gradient(ellipse at 50% 50%,#fffdf6 0%,#fff6df 45%,#f6dfa6 100%)}
+.reveal.show{opacity:1;pointer-events:auto}
+.reveal .flag{direction:ltr;width:clamp(70px,min(9vw,14vh),150px);aspect-ratio:3/2;border-radius:6px;overflow:hidden;box-shadow:0 8px 24px #0003;display:grid;grid-template-columns:1fr 2.2fr;margin-bottom:2.5vh}
+.reveal .flag .v{background:var(--red)}
+.reveal .flag .h{display:grid;grid-template-rows:1fr 1fr 1fr}
+.reveal .flag .h i:nth-child(1){background:#fff}.reveal .flag .h i:nth-child(2){background:var(--red)}.reveal .flag .h i:nth-child(3){background:var(--green)}
+.reveal .done{font-weight:700;color:#7a5424;font-size:clamp(15px,min(2vw,3.4vh),34px)}
+.reveal h2{font-family:'Amiri','Times New Roman',serif;font-weight:700;color:#4a2a12;line-height:1.25;margin:.6vh 0 1vh;
+  font-size:clamp(34px,min(6vw,11vh),120px)}
+.reveal .line{width:min(520px,60vw);height:3px;margin:0 auto 2vh;background:linear-gradient(90deg,transparent,var(--red),#fff,var(--green),transparent)}
+.reveal .thanks{font-family:'Amiri','Times New Roman',serif;color:#4a2a12;font-size:clamp(16px,min(2.2vw,3.6vh),38px);line-height:1.5}
+.reveal .thanks b{color:var(--red)}
+.go{margin-top:3.5vh;font-family:'Tajawal';font-weight:900;font-size:clamp(16px,min(2vw,3.4vh),32px);color:#fff;border:0;cursor:pointer;
+  padding:.6em 2em;border-radius:50px;background:linear-gradient(180deg,#1f9a55,#00632d);box-shadow:0 0 0 3px var(--brass),0 10px 26px #00632d55}
+.go small{display:block;font-size:.55em;font-weight:500;opacity:.85}
+
+/* أدوات خفية */
+.tools{position:fixed;bottom:10px;left:10px;display:flex;gap:8px;z-index:20;opacity:.25;transition:.3s}
+.tools:hover{opacity:1}
+.tools button{width:40px;height:40px;border-radius:50%;border:1px solid var(--brass);background:#3c200bcc;color:var(--brass2);font-size:17px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div id="scene">
+  <div class="sky"><div class="moon"></div></div>
+  <div class="crenel"></div>
+  <div class="wall"></div>
+
+  <header>
+    <div class="ministry">سلطنة عُمان • وزارة التعليم • قسم العلوم الإنسانية</div><br>
+    <div class="plaque"><h1>منصة الهوية والمواطنة</h1></div>
+    <div class="guest" id="guest">برعاية الفاضلة الأستاذة <b>موزة بنت سعيد بن علي العيسائية</b><small>رئيسة قسم العلوم الإنسانية</small></div>
+  </header>
+
+  <div class="doorArea" id="doorArea">
+    <div class="frame">
+      <div class="doorway" id="doorway">
+        <div class="light" id="light"></div>
+        <div class="rays" id="rays"></div>
+        <div class="leaf l" id="leafL"></div>
+        <div class="leaf r" id="leafR"></div>
+        <div class="seam"></div>
+        <div class="finger" id="finger">
+          <svg viewBox="0 0 100 100" class="print">
+            <g transform="translate(50 52)">
+              <path d="M-4 -30 A30 34 0 0 1 26 -10"/>
+              <path d="M-22 -22 A30 34 0 0 1 -8 -32"/>
+              <path d="M-28 4 A30 34 0 0 1 -26 -14"/>
+              <path d="M-16 -16 A20 24 0 0 1 18 -12"/>
+              <path d="M22 0 A22 26 0 0 0 20 -8"/>
+              <path d="M-20 -4 A20 24 0 0 1 -18 -10"/>
+              <path d="M-10 -8 A10 14 0 0 1 10 -6"/>
+              <path d="M12 2 A12 16 0 0 1 8 20"/>
+              <path d="M-12 2 A12 16 0 0 0 -6 22"/>
+              <path d="M0 -2 V14"/>
+              <path d="M-22 10 A24 30 0 0 0 -12 28"/>
+              <path d="M24 8 A26 30 0 0 1 18 26"/>
+              <path d="M28 -4 A30 34 0 0 1 28 10"/>
+              <path d="M2 28 A30 30 0 0 0 10 24"/>
+            </g>
+          </svg>
+          <svg viewBox="0 0 100 100"><circle class="ring" id="ring" cx="50" cy="50" r="46" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+          <div class="scan"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<canvas id="rib"></canvas>
+<canvas id="fx"></canvas>
+<div class="hint" id="hint"><span class="ic">✂️</span> مرّري إصبعكِ على الشريط لقصّه</div>
+
+<div class="reveal" id="reveal">
+  <div class="flag"><div class="v"></div><div class="h"><i></i><i></i><i></i></div></div>
+  <div class="done">✨ تمّ التدشين بحمد الله ✨</div>
+  <h2>منصة الهوية والمواطنة</h2>
+  <div class="line"></div>
+  <div class="thanks">شكرًا للفاضلة الأستاذة <b>موزة بنت سعيد العيسائية</b> على رعاية التدشين</div>
+  <button class="go" id="go">الدخول إلى المنصة ←<small>تُفتح تلقائيًا بعد انتهاء الكلمة</small></button>
+</div>
+
+<div class="tools">
+  <button id="bFull" title="ملء الشاشة">⛶</button>
+  <button id="bRe" title="إعادة">↺</button>
+</div>
+
+<script>
+/* ================= الإعدادات ================= */
+const PLATFORM_URL="https://sites.google.com/edu.moe.om/oman2026";
+const VOICE_TEXT="بحمد الله وتوفيقه، تمّ تدشين منصة الهوية والمواطنة، برعاية الفاضلة الأستاذة موزة بنت سعيد العيسائية، رئيسة قسم العلوم الإنسانية، فشكرًا جزيلًا لها. منصةٌ تجمع كل ما تحتاجه معلمات الهوية والمواطنة، لنغرس في أبنائنا حب الوطن، والاعتزاز بالهوية العُمانية. والآن، نترككم مع المنصة.";
+
+const $=id=>document.getElementById(id);
+let stage="ribbon";
+
+/* ================= رسم ضلفة الباب العُماني ================= */
+function leafSVG(mirror){
+  let studs="";
+  const rows=[14,74,140,206];
+  rows.forEach(y=>{for(let x=10;x<=90;x+=8)studs+=`<circle cx="${x}" cy="${y}" r="2.1" fill="url(#br)"/>`});
+  [10,90].forEach(x=>{for(let y=22;y<=200;y+=9)studs+=`<circle cx="${x}" cy="${y}" r="1.8" fill="url(#br)"/>`});
+  const star=(cx,cy,r)=>{let p="";for(let i=0;i<16;i++){const a=Math.PI*i/8,rr=i%2?r*.45:r;p+=(i?"L":"M")+(cx+rr*Math.sin(a)).toFixed(1)+" "+(cy-rr*Math.cos(a)).toFixed(1)}return p+"Z"};
+  return `<svg viewBox="0 0 100 220" preserveAspectRatio="none" style="${mirror?'transform:scaleX(-1)':''}">
+  <defs>
+   <linearGradient id="wd${mirror}" x1="0" x2="1">
+    <stop offset="0" stop-color="#3e2210"/><stop offset=".18" stop-color="#5e3517"/><stop offset=".35" stop-color="#4a2a12"/>
+    <stop offset=".55" stop-color="#6b3d1c"/><stop offset=".75" stop-color="#4f2c13"/><stop offset="1" stop-color="#3a1f0c"/>
+   </linearGradient>
+   <radialGradient id="br" cx=".35" cy=".35"><stop offset="0" stop-color="#fff3c4"/><stop offset=".5" stop-color="#d6ab4c"/><stop offset="1" stop-color="#7a5418"/></radialGradient>
+   <pattern id="grain${mirror}" width="6" height="220" patternUnits="userSpaceOnUse"><path d="M3 0 Q4 55 2.5 110 T3 220" stroke="#2a150622" fill="none" stroke-width="1"/></pattern>
+  </defs>
+  <rect width="100" height="220" fill="url(#wd${mirror})"/>
+  <rect width="100" height="220" fill="url(#grain${mirror})"/>
+  <rect x="3" y="3" width="94" height="214" fill="none" stroke="#2a1506" stroke-width="2"/>
+  <g fill="none" stroke="#2a1506" stroke-width="1.6">
+    <rect x="18" y="22" width="64" height="44" rx="2"/>
+    <rect x="18" y="82" width="64" height="50" rx="2"/>
+    <rect x="18" y="148" width="64" height="50" rx="2"/>
+  </g>
+  <g fill="none" stroke="#a8744a" stroke-width=".7" opacity=".8">
+    <rect x="21" y="25" width="58" height="38"/><rect x="21" y="85" width="58" height="44"/><rect x="21" y="151" width="58" height="44"/>
+  </g>
+  <path d="${star(50,44,14)}" fill="#3a1f0c" stroke="#d6ab4c" stroke-width=".8"/>
+  <circle cx="50" cy="44" r="3.2" fill="url(#br)"/>
+  <path d="${star(50,173,12)}" fill="#3a1f0c" stroke="#a8744a" stroke-width=".7"/>
+  <g stroke="#2a1506" stroke-width=".9" fill="none" opacity=".9">
+    <path d="M26 92 L50 104 L74 92 M26 122 L50 110 L74 122"/>
+    <path d="M26 92 V122 M74 92 V122"/>
+  </g>
+  <circle cx="50" cy="107" r="3" fill="url(#br)"/>
+  ${studs}
+  <g transform="translate(88 112)">
+    <circle r="7" fill="none" stroke="url(#br)" stroke-width="2.2"/>
+    <circle cy="-7" r="2.4" fill="url(#br)"/>
+  </g>
+  </svg>`;
+}
+$("leafL").innerHTML=leafSVG(0);
+$("leafR").innerHTML=leafSVG(1);
+
+/* ================= التخطيط: حجم الباب ================= */
+function layout(){
+  const head=document.querySelector("header").getBoundingClientRect();
+  const top=head.bottom+innerHeight*.025;
+  const da=$("doorArea");da.style.top=top+"px";
+  initRibbon();
+}
+
+/* ================= الصوت ================= */
+let AC;function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(f,t,d,type="sine",v=.15){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.setValueAtTime(f,a.currentTime+t);g.gain.setValueAtTime(0,a.currentTime+t);g.gain.linearRampToValueAtTime(v,a.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0008,a.currentTime+t+d);o.connect(g).connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d+.05)}
+function noise(dur,freq,v=.5,type="highpass"){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,2.5);const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();f.type=type;f.frequency.value=freq;g.gain.value=v;s.buffer=b;s.connect(f).connect(g).connect(a.destination);s.start()}
+const snip=()=>{noise(.09,3000,.6);setTimeout(()=>noise(.07,3500,.45),90)};
+const chime=()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,i*.11,1.4,"sine",.12))};
+const beep=()=>tone(1320,0,.08,"square",.04);
+const rumble=()=>{noise(3.2,140,.9,"lowpass");tone(55,0,3,"sine",.18)};
+
+/* ================= الشريط (محاكاة قماش حقيقية) ================= */
+const cv=$("rib"),cx=cv.getContext("2d");
+let P=[],C=[],ribY=0,ribW=0,cut=false,cutIdx=-1;
+function size(c){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;c.getContext("2d").setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+function initRibbon(){
+  size(cv);size($("fx"));
+  const dw=$("doorway").getBoundingClientRect();
+  ribY=dw.top+dw.height*.5;ribW=Math.max(34,Math.min(innerHeight*.075,90));
+  if(cut)return;
+  const N=64,x0=-30,x1=innerWidth+30,seg=(x1-x0)/(N-1);
+  P=[];C=[];
+  for(let i=0;i<N;i++)P.push({x:x0+i*seg,y:ribY,px:x0+i*seg,py:ribY,pin:i===0||i===N-1});
+  for(let i=0;i<N-1;i++)C.push({a:i,b:i+1,len:seg*.997,on:true});
+}
+function step(){
+  const g=cut?.55:.012;
+  for(const p of P){if(p.pin)continue;const vx=(p.x-p.px)*.985,vy=(p.y-p.py)*.985;p.px=p.x;p.py=p.y;p.x+=vx;p.y+=vy+g}
+  for(let k=0;k<(cut?14:40);k++)for(const c of C){if(!c.on)continue;const A=P[c.a],B=P[c.b],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1,diff=(d-c.len)/d*.5;
+    if(!A.pin){A.x+=dx*diff;A.y+=dy*diff}if(!B.pin){B.x-=dx*diff;B.y-=dy*diff}}
+}
+function strokeBand(idxs,off,w,color){
+  cx.beginPath();
+  idxs.forEach((i,k)=>{const p=P[i],q=P[idxs[Math.min(k+1,idxs.length-1)]],r=P[idxs[Math.max(k-1,0)]];
+    let tx=q.x-r.x,ty=q.y-r.y,l=Math.hypot(tx,ty)||1;const nx=-ty/l,ny=tx/l;
+    const X=p.x+nx*off,Y=p.y+ny*off;k?cx.lineTo(X,Y):cx.moveTo(X,Y)});
+  cx.strokeStyle=color;cx.lineWidth=w;cx.lineJoin="round";cx.lineCap="butt";cx.stroke();
+}
+function drawPiece(idxs){
+  if(idxs.length<2)return;
+  const w=ribW,s=w/3;
+  cx.save();cx.shadowColor="#0006";cx.shadowBlur=14;cx.shadowOffsetY=8;strokeBand(idxs,0,w,"#00000001");cx.restore();
+  strokeBand(idxs,-s,s+.6,"#ffffff");
+  strokeBand(idxs,0,s+.6,"#c8102e");
+  strokeBand(idxs,s,s+.6,"#00843d");
+  strokeBand(idxs,-w/2+1.2,2.2,"#d6ab4c");
+  strokeBand(idxs,w/2-1.2,2.2,"#d6ab4c");
+  strokeBand(idxs,-s*.55,1.2,"#ffffff66");
+}
+function drawRibbon(){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  if(!P.length)return;
+  const all=[...P.keys()];
+  if(!cut){drawPiece(all);drawMedal(P[(P.length/2)|0]);return}
+  drawPiece(all.slice(0,cutIdx+1));drawPiece(all.slice(cutIdx+1));
+}
+function drawMedal(p){ // وسام ذهبي في منتصف الشريط
+  const r=ribW*.78;
+  cx.save();cx.translate(p.x,p.y);
+  cx.shadowColor="#0007";cx.shadowBlur=12;cx.shadowOffsetY=6;
+  const g=cx.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);g.addColorStop(0,"#fff3c4");g.addColorStop(.55,"#d6ab4c");g.addColorStop(1,"#7a5418");
+  cx.fillStyle=g;cx.beginPath();for(let i=0;i<24;i++){const a=Math.PI*i/12,rr=i%2?r*.86:r;cx.lineTo(rr*Math.cos(a),rr*Math.sin(a))}cx.closePath();cx.fill();
+  cx.shadowColor="transparent";
+  cx.fillStyle="#c8102e";cx.beginPath();cx.arc(0,0,r*.58,0,Math.PI*2);cx.fill();
+  cx.strokeStyle="#fff3c4";cx.lineWidth=2;cx.beginPath();cx.arc(0,0,r*.5,0,Math.PI*2);cx.stroke();
+  cx.fillStyle="#fff";cx.font=`700 ${r*.44}px Amiri, serif`;cx.textAlign="center";cx.textBaseline="middle";cx.fillText("عُمان",0,r*.04);
+  cx.restore();
+}
+function loop(){step();drawRibbon();drawFx();requestAnimationFrame(loop)}
+
+/* اللمس: مرور الإصبع على الشريط أو لمسه */
+let down=false,last=null,moved=0;
+cv.addEventListener("pointerdown",e=>{if(stage!=="ribbon")return;ac();down=true;last={x:e.clientX,y:e.clientY};moved=0});
+cv.addEventListener("pointermove",e=>{if(!down||stage!=="ribbon")return;
+  const y0=last.y-ribY,y1=e.clientY-ribY;moved+=Math.hypot(e.clientX-last.x,e.clientY-last.y);
+  if((y0<0)!==(y1<0)||Math.abs(y1)<ribW*.4)doCut(e.clientX,e.clientY);
+  last={x:e.clientX,y:e.clientY}});
+window.addEventListener("pointerup",e=>{if(down&&stage==="ribbon"&&Math.abs(e.clientY-ribY)<ribW*1.6)doCut(e.clientX,e.clientY);down=false});
+window.addEventListener("keydown",e=>{if(e.code==="Space"&&stage==="ribbon"){ac();doCut(innerWidth/2,ribY)}
+  if(e.code==="Enter"&&stage==="finger"){ac();verify()}});
+
+function doCut(x,y){
+  if(cut)return;cut=true;stage="cutting";
+  cutIdx=(P.length/2|0)-1;               // القص دائمًا من المنتصف عند الوسام
+  C[cutIdx].on=false;
+  const m=P[cutIdx],n=P[cutIdx+1];
+  m.px=m.x+6;n.px=n.x-6;m.py=m.y+3;n.py=n.y+3; // دفعة خفيفة للطرفين
+  snip();
+  scissorsFx(innerWidth/2,ribY);
+  sparks(innerWidth/2,ribY,90,["#fff3c4","#d6ab4c","#ffffff","#c8102e","#00843d"]);
+  medalFall={x:innerWidth/2,y:ribY,vx:(Math.random()-.5)*2,vy:-3,r:0};
+  $("hint").style.opacity=0;
+  cv.style.pointerEvents="none";
+  setTimeout(showFinger,1500);
+}
+
+/* ================= المؤثرات ================= */
+const fx=$("fx"),fc=fx.getContext("2d");let parts=[],petalUntil=0,medalFall=null,scis=null;
+function sparks(x,y,n,cols){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=2+Math.random()*9;parts.push({k:"s",x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,l:1,c:cols[i%cols.length],r:1.5+Math.random()*2.5})}}
+function petal(){const cols=["#c8102e","#e23a55","#f7c6cf","#ffffff","#b30d2b"];parts.push({k:"p",x:Math.random()*innerWidth,y:-20,vx:(Math.random()-.5)*1.2,vy:1+Math.random()*1.6,a:Math.random()*6,va:(Math.random()-.5)*.08,w:7+Math.random()*7,c:cols[Math.random()*cols.length|0],l:1,ph:Math.random()*6})}
+function scissorsFx(x,y){scis={x,y,t:0}}
+function drawFx(){
+  fc.clearRect(0,0,innerWidth,innerHeight);
+  if(performance.now()<petalUntil)for(let i=0;i<2;i++)petal();
+  parts=parts.filter(p=>p.l>0&&p.y<innerHeight+40);
+  for(const p of parts){
+    if(p.k==="s"){p.vy+=.25;p.x+=p.vx;p.y+=p.vy;p.l-=.016;fc.globalAlpha=Math.max(p.l,0);fc.fillStyle=p.c;fc.beginPath();fc.arc(p.x,p.y,p.r,0,Math.PI*2);fc.fill()}
+    else{p.ph+=.03;p.x+=p.vx+Math.sin(p.ph)*.8;p.y+=p.vy;p.a+=p.va;fc.globalAlpha=.9;fc.save();fc.translate(p.x,p.y);fc.rotate(p.a);fc.fillStyle=p.c;fc.beginPath();fc.ellipse(0,0,p.w,p.w*.55*Math.abs(Math.cos(p.ph)),0,0,Math.PI*2);fc.fill();fc.restore()}
+  }
+  fc.globalAlpha=1;
+  if(medalFall){const m=medalFall;m.vy+=.45;m.x+=m.vx;m.y+=m.vy;m.r+=.05;
+    if(m.y<innerHeight+100){fc.save();fc.translate(m.x,m.y);fc.rotate(m.r);const r=ribW*.78;
+      const g=fc.createRadialGradient(-r*.3,-r*.3,r*.1,0,0,r);g.addColorStop(0,"#fff3c4");g.addColorStop(.55,"#d6ab4c");g.addColorStop(1,"#7a5418");
+      fc.fillStyle=g;fc.beginPath();for(let i=0;i<24;i++){const a=Math.PI*i/12,rr=i%2?r*.86:r;fc.lineTo(rr*Math.cos(a),rr*Math.sin(a))}fc.closePath();fc.fill();
+      fc.fillStyle="#c8102e";fc.beginPath();fc.arc(0,0,r*.58,0,Math.PI*2);fc.fill();fc.restore()}else medalFall=null}
+  if(scis){scis.t++;const t=scis.t,s=Math.min(innerHeight*.12,110);
+    fc.save();fc.globalAlpha=t<40?1:Math.max(0,1-(t-40)/20);fc.translate(scis.x,scis.y);fc.rotate(-Math.PI/2+Math.sin(Math.min(t,20)/20*Math.PI)*.4);
+    fc.font=`${s}px serif`;fc.textAlign="center";fc.textBaseline="middle";fc.fillText("✂️",0,0);fc.restore();if(t>60)scis=null}
+}
+
+/* ================= بصمة الهوية ================= */
+const fg=$("finger"),ring=$("ring");let hold=0,holdT=null,holdStart=0;const HOLD_MS=1700;
+function showFinger(){
+  stage="finger";fg.classList.add("show");chime();
+  $("hint").innerHTML='<span class="ic">👆</span> ضعي إصبعكِ على البصمة للتحقق من الهوية';$("hint").style.opacity=1;
+}
+fg.addEventListener("pointerdown",e=>{if(stage!=="finger")return;e.preventDefault();ac();fg.classList.add("holding");holdStart=performance.now();
+  let lastBeep=0;
+  holdT=setInterval(()=>{const p=Math.min((performance.now()-holdStart)/HOLD_MS,1);ring.style.strokeDashoffset=289*(1-p);
+    if(performance.now()-lastBeep>230){beep();lastBeep=performance.now()}
+    if(p>=1)verify()},30)});
+const release=()=>{if(stage!=="finger")return;clearInterval(holdT);fg.classList.remove("holding");ring.style.transition="stroke-dashoffset .4s";ring.style.strokeDashoffset=289;setTimeout(()=>ring.style.transition="",400)};
+fg.addEventListener("pointerup",release);fg.addEventListener("pointerleave",release);fg.addEventListener("pointercancel",release);
+
+function verify(){
+  if(stage!=="finger")return;stage="open";clearInterval(holdT);
+  ring.style.strokeDashoffset=0;fg.classList.remove("holding");fg.classList.add("ok");
+  tone(880,0,.25,"sine",.15);tone(1320,.18,.6,"sine",.15);
+  $("hint").innerHTML='<span class="ic">✅</span> تمّ التحقق.. هويتنا عُمانية';
+  setTimeout(openDoor,1200);
+}
+
+/* ================= فتح الباب ================= */
+function openDoor(){
+  fg.classList.add("gone");$("hint").style.opacity=0;
+  $("light").classList.add("on");$("rays").classList.add("on");
+  $("doorway").classList.add("open");rumble();
+  $("scene").classList.add("push");
+  setTimeout(()=>{chime();playVoice();const r=$("doorway").getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height*.5,160,["#fff3c4","#ffffff","#d6ab4c"]);petalUntil=performance.now()+26000},1600);
+  setTimeout(()=>$("reveal").classList.add("show"),4600);
+}
+
+/* ================= التعليق الصوتي ================= */
+let navT=null;
+function goPlatform(){location.href=PLATFORM_URL}
+function scheduleGo(ms){clearTimeout(navT);navT=setTimeout(goPlatform,ms)}
+function playVoice(){
+  const a=new Audio("voice.mp3");let ok=false;
+  a.onended=()=>scheduleGo(2500);
+  a.onerror=()=>{if(!ok)tts()};
+  a.play().then(()=>{ok=true;scheduleGo(45000)}).catch(()=>{if(!ok)tts()});
+}
+function tts(){
+  try{const ss=speechSynthesis,go=()=>{const u=new SpeechSynthesisUtterance(VOICE_TEXT);u.lang="ar-SA";u.rate=.9;
+      const v=ss.getVoices().filter(v=>/^ar/i.test(v.lang));if(v.length)u.voice=v[0];u.onend=()=>scheduleGo(2500);ss.cancel();ss.speak(u)};
+    if(ss.getVoices().length)go();else setTimeout(go,500);scheduleGo(40000)}catch(e){scheduleGo(12000)}
+}
+$("go").onclick=goPlatform;
+
+/* ================= أدوات ================= */
+$("bFull").onclick=()=>{const d=document.documentElement;if(!document.fullscreenElement)(d.requestFullscreen||d.webkitRequestFullscreen).call(d);else document.exitFullscreen()};
+$("bRe").onclick=()=>location.reload();
+
+addEventListener("resize",()=>{layout()});
+document.fonts&&document.fonts.ready.then(layout);
+layout();loop();
+</script>
+</body>
+</html>
